@@ -66,6 +66,16 @@
   </form>
 </main>
 <script>
+// A link can fill in the message, e.g. contact.html?message=Requesting%20Ned%20Clipper%20Access%20Code
+(function () {
+  var msg = new URLSearchParams(location.search).get('message');
+  var box = document.querySelector('#contact-form textarea[name="message"]');
+  if (msg && box && !box.value) {
+    box.value = msg.slice(0, 1000);
+    var name = document.querySelector('#contact-form input[name="name"]');
+    if (name) name.focus();
+  }
+})();
 var sent = new URLSearchParams(location.search).get('sent');
 if (sent === '1') {
   document.getElementById('sent').hidden = false;
