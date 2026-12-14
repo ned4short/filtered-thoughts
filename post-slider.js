@@ -9,7 +9,15 @@
   // rotate in the slideshow. Pages with no featured cards (categories) keep
   // showing all their posts.
   var featured = links.filter(function (a) { return a.hasAttribute('data-featured'); });
-  if (featured.length) links = featured;
+  if (featured.length) {
+    // data-featured carries the pin position (1, 2, 3...), so the slideshow
+    // order is set by the numbers, not by where cards sit on the page.
+    featured.sort(function (a, b) {
+      var na = parseFloat(a.getAttribute('data-featured')), nb = parseFloat(b.getAttribute('data-featured'));
+      return (isNaN(na) ? 1e9 : na) - (isNaN(nb) ? 1e9 : nb);
+    });
+    links = featured;
+  }
   if (!links.length) { mount.remove(); return; }
 
   var css = [
