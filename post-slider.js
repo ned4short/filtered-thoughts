@@ -5,6 +5,11 @@
   var mount = document.querySelector('[data-post-slider]');
   if (!mount) return;
   var links = Array.prototype.slice.call(document.querySelectorAll('.cards .card a.card-link, .cards .card h3 a'));
+  // Pinned featured posts: when any card is marked data-featured, only those
+  // rotate in the slideshow. Pages with no featured cards (categories) keep
+  // showing all their posts.
+  var featured = links.filter(function (a) { return a.hasAttribute('data-featured'); });
+  if (featured.length) links = featured;
   if (!links.length) { mount.remove(); return; }
 
   var css = [
